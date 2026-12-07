@@ -94,13 +94,15 @@ export default function StatCounter({
   return (
     <div
       ref={ref}
-      className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-6 transition-colors duration-300 hover:border-brand-600/50 hover:bg-white/[0.07] sm:p-7"
+      className="@container group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-6 transition-colors duration-300 hover:border-brand-600/50 hover:bg-white/[0.07] sm:p-7"
     >
       <span
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-brand-500 to-transparent transition-transform duration-500 group-hover:scale-x-100"
       />
-      <p className="font-display text-4xl font-bold tabular-nums text-white sm:text-5xl">
+      {/* Size the figure to the tile's own width so a long value such as
+          "2,500+" never overflows a narrow tile in the three-column grid. */}
+      <p className="whitespace-nowrap font-display text-[clamp(1.75rem,22cqi,3rem)] font-bold leading-tight tabular-nums text-white">
         <span ref={numRef}>{value.toLocaleString('en-US')}</span>
         <span className="text-brand-500">{suffix}</span>
       </p>

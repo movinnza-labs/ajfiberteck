@@ -820,7 +820,13 @@ export type AnnualReport = {
  * Annual reports, newest first. Drop each PDF into
  * public/media/annual-reports/ and add an entry here.
  */
-export const ANNUAL_REPORTS: AnnualReport[] = [];
+export const ANNUAL_REPORTS: AnnualReport[] = [
+  {
+    year: '2025-26',
+    title: 'Annual Return FY 2025-26',
+    file: '/media/annual-reports/annual-return-2025-26.pdf',
+  },
+];
 
 export const ANNUAL_REPORT_PAGE = {
   h1: 'Annual Report',
