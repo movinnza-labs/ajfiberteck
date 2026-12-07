@@ -33,6 +33,7 @@ export const COMPANY = {
   phoneHref: 'tel:+919022926948',
   email: 'info@ajfibertek.co.in',
   emailHref: 'mailto:info@ajfibertek.co.in',
+  cin: 'U32109PN2007PTC130825',
   hours: 'Monday to Friday - 9:00 am to 5:00 pm',
   linkedin: 'https://www.linkedin.com/company/aj-fiberktek-india/',
   foundingYear: '2009',
@@ -84,7 +85,7 @@ export const FOOTER_LEGAL: NavItem[] = [
 ];
 
 export const FOOTER_COPYRIGHT = {
-  text: '© 2025 AJ Fibertek • All Rights Reserved Design & Developed By',
+  text: '© 2026 AJ Fibertek • All Rights Reserved Design & Developed By',
   creditLabel: 'movinnza',
   creditHref: 'https://movinnza.in/web-development/pune',
 } as const;

@@ -142,9 +142,9 @@ export default function Footer() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-brand-500"
                   fill="currentColor"
                 >
-                  <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm.75 4.25a.75.75 0 0 0-1.5 0V10c0 .28.16.54.4.67l2.5 1.38a.75.75 0 1 0 .72-1.31l-2.12-1.17V6.25Z" />
+                  <path d="M4 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.41a2 2 0 0 0-.59-1.41l-3.41-3.41A2 2 0 0 0 12.59 2H4Zm2 8.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75Zm.75 2.25a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Z" />
                 </svg>
-                <span>{COMPANY.hours}</span>
+                <span className="break-all">CIN: {COMPANY.cin}</span>
               </li>
             </ul>
           </div>
