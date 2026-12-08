@@ -8,6 +8,7 @@ import Container from '@/components/ui/Container';
 import MobileNav from '@/components/layout/MobileNav';
 import { COMPANY, MAIN_NAV, type NavItem } from '@/data/site';
 import { cn } from '@/lib/cn';
+import { pushCtaClick } from '@/lib/gtm';
 
 function Chevron({ className }: { className?: string }) {
   return (
@@ -175,6 +176,11 @@ export default function Header() {
                       ) : (
                         <Link
                           href={item.href}
+                          onClick={
+                            item.href === '/contact-us/'
+                              ? () => pushCtaClick('nav', 'Contact Us')
+                              : undefined
+                          }
                           aria-current={pathname === item.href ? 'page' : undefined}
                           className={cn(
                             'relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-sm font-medium transition-colors',

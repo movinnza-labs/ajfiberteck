@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import { FOOTER_PRODUCTS, FOOTER_QUICK_LINKS } from '@/data/site';
+import NotFoundTracker from './not-found-tracker';
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="relative flex min-h-[70svh] items-center overflow-hidden bg-navy-950 pt-32 pb-20">
+      <NotFoundTracker />
       <div aria-hidden="true" className="aj-grid-bg absolute inset-0 opacity-50" />
       <div
         aria-hidden="true"
@@ -31,7 +33,12 @@ export default function NotFound() {
             <Button href="/" variant="primary" size="lg">
               Home
             </Button>
-            <Button href="/contact-us/" variant="light" size="lg">
+            <Button
+              href="/contact-us/"
+              variant="light"
+              size="lg"
+              cta={{ location: 'hero', text: 'Contact Us' }}
+            >
               Contact Us
             </Button>
           </div>

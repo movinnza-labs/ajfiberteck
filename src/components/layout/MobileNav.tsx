@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { COMPANY, MAIN_NAV, type NavItem } from '@/data/site';
 import { cn } from '@/lib/cn';
+import { pushCtaClick } from '@/lib/gtm';
 
 /** Never emits — the store's value only differs between server and client. */
 const subscribeNoop = () => () => {};
@@ -30,7 +31,10 @@ function Disclosure({
       <li>
         <Link
           href={item.href}
-          onClick={onNavigate}
+          onClick={() => {
+            if (item.href === '/contact-us/') pushCtaClick('nav', 'Contact Us');
+            onNavigate();
+          }}
           aria-current={pathname === item.href ? 'page' : undefined}
           className={cn(
             'block rounded-lg py-3 font-display text-base font-medium transition-colors',
@@ -255,7 +259,10 @@ export default function MobileNav({ scrolled }: { scrolled: boolean }) {
               <div className="border-t border-white/10 px-5 py-5">
                 <Link
                   href="/contact-us/"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    pushCtaClick('nav', 'Contact Us');
+                    setOpen(false);
+                  }}
                   className="flex w-full items-center justify-center rounded-full bg-brand-600 px-6 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                 >
                   Contact Us

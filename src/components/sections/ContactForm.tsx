@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CONTACT_PAGE } from '@/data/content';
+import { pushEvent } from '@/lib/gtm';
 
 const fieldClass =
   'w-full rounded-xl border border-navy-100 bg-white px-4 py-3.5 text-sm text-ink placeholder:text-muted transition-colors duration-200 focus:border-brand-600 focus:outline-none';
@@ -13,14 +14,45 @@ const fieldClass =
  * The original posts to a WordPress endpoint that does not exist here, so
  * this submits via a mailto: fallback rather than silently dropping the
  * message. Wire `action` to a real endpoint when one is available.
+ *
+ * GTM: form_start and form_field_error are pushed here. lead_submit and
+ * lead_submit_error must only be pushed once a server confirms the send, so
+ * they are NOT pushed for the mailto fallback (opening the email app does not
+ * mean the enquiry was sent). Add them when a real endpoint replaces mailto.
+ * Never push name, email, phone, subject or message text.
  */
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const started = useRef(false);
+
+  // form_start: once, on the first click or typing in the form.
+  function onFirstFocus() {
+    if (started.current) return;
+    started.current = true;
+    pushEvent('form_start', { form_type: 'contact' });
+  }
+
+  function fail(errorType: string, text: string, field: string, form: HTMLFormElement) {
+    pushEvent('form_field_error', { form_type: 'contact', error_type: errorType });
+    setSent(false);
+    setError(text);
+    form.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+  }
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? '').trim();
+
+    // Only short error codes go to GTM, never what was typed.
+    if (!get('name')) return fail('missing_name', 'Please enter your name.', 'name', form);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get('email')))
+      return fail('invalid_email', 'Please enter a valid email address.', 'email', form);
+    if (!get('message'))
+      return fail('missing_message', 'Please enter your message.', 'message', form);
+    setError('');
 
     const subject = get('subject') || `Website enquiry from ${get('name')}`;
     const body = [
@@ -38,7 +70,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="space-y-5">
+    <form onSubmit={onSubmit} onFocusCapture={onFirstFocus} noValidate className="space-y-5">
       {CONTACT_PAGE.form.fields.map((field) => {
         const id = `contact-${field.name}`;
         return (
@@ -109,8 +141,11 @@ export default function ContactForm() {
         </svg>
       </button>
 
-      <p aria-live="polite" className="min-h-[1.25rem] text-sm text-muted">
-        {sent ? 'Opening your email app…' : ''}
+      <p
+        aria-live="polite"
+        className={`min-h-[1.25rem] text-sm ${error ? 'text-brand-700' : 'text-muted'}`}
+      >
+        {error || (sent ? 'Opening your email app…' : '')}
       </p>
     </form>
   );

@@ -9,7 +9,7 @@ export const SITE_URL = 'https://ajfibertek.co.in';
 export const GOOGLE_SITE_VERIFICATION = 'uEZwv-Ilcybjfj-xIKTI5XqWFW_DC3pL7Ttmg-iEKJQ';
 
 /** Google Tag Manager container. */
-export const GTM_ID = 'GTM-T52K25MD';
+export const GTM_ID = 'GTM-KZRTRD5S';
 
 export const COMPANY = {
   /** Organisation schema name, as used by the existing site. */

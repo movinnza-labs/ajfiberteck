@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import TrackedLink from '@/components/ui/TrackedLink';
+import type { CtaLocation } from '@/lib/gtm';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'light';
 type Size = 'sm' | 'md' | 'lg';
@@ -50,6 +52,7 @@ export default function Button({
   withArrow = true,
   className,
   external,
+  cta,
 }: {
   href: string;
   children: ReactNode;
@@ -58,6 +61,8 @@ export default function Button({
   withArrow?: boolean;
   className?: string;
   external?: boolean;
+  /** Push a GTM `cta_click` with this location and text when clicked. */
+  cta?: { location: CtaLocation; text: string };
 }) {
   const classes = cn(base, variants[variant], sizes[size], className);
   const content = (
@@ -81,6 +86,19 @@ export default function Button({
       >
         {content}
       </a>
+    );
+  }
+
+  if (cta) {
+    return (
+      <TrackedLink
+        href={href}
+        className={classes}
+        ctaLocation={cta.location}
+        ctaText={cta.text}
+      >
+        {content}
+      </TrackedLink>
     );
   }
 

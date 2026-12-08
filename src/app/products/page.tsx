@@ -170,7 +170,12 @@ export default function ProductsPage() {
               <Button href="#" variant="primary" size="lg">
                 {PRODUCTS_PAGE.ctaPrimary}
               </Button>
-              <Button href="/contact-us/" variant="light" size="lg">
+              <Button
+                href="/contact-us/"
+                variant="light"
+                size="lg"
+                cta={{ location: 'end_of_page', text: 'Contact Us' }}
+              >
                 {PRODUCTS_PAGE.ctaSecondary}
               </Button>
             </div>

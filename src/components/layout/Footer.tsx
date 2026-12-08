@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Container from '@/components/ui/Container';
+import TrackedLink from '@/components/ui/TrackedLink';
 import {
   COMPANY,
   FOOTER_COPYRIGHT,
@@ -20,20 +21,37 @@ function ColumnTitle({ children }: { children: React.ReactNode }) {
 function LinkList({ items }: { items: { label: string; href: string }[] }) {
   return (
     <ul className="space-y-3">
-      {items.map((l) => (
-        <li key={l.href + l.label}>
-          <Link
-            href={l.href}
-            className="group inline-flex items-center gap-2 text-sm text-navy-200 transition-colors hover:text-white"
-          >
+      {items.map((l) => {
+        const className =
+          'group inline-flex items-center gap-2 text-sm text-navy-200 transition-colors hover:text-white';
+        const inner = (
+          <>
             <span
               aria-hidden="true"
               className="h-px w-0 bg-brand-500 transition-all duration-300 group-hover:w-4"
             />
             {l.label}
-          </Link>
-        </li>
-      ))}
+          </>
+        );
+        return (
+          <li key={l.href + l.label}>
+            {l.href === '/contact-us/' ? (
+              <TrackedLink
+                href={l.href}
+                className={className}
+                ctaLocation="footer"
+                ctaText="Contact Us"
+              >
+                {inner}
+              </TrackedLink>
+            ) : (
+              <Link href={l.href} className={className}>
+                {inner}
+              </Link>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
